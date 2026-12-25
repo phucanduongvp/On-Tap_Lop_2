@@ -1,0 +1,17 @@
+HƯỚNG DẪN SỬ DỤNG ỨNG DỤNG WEB ÔN TẬP LỚP 2 (TOÁN & TIẾNG VIỆT)
+================================================================
+
+1. Mở học ngay trên máy tính:
+   - Giải nén file ZIP này ra một thư mục bất kỳ.
+   - Bấm đúp vào file "index.html" (khuyên dùng Google Chrome hoặc Microsoft Edge để tính năng Viết bằng giọng nói tiếng Việt hoạt động tốt nhất).
+
+2. Đưa lên mạng (dùng trên điện thoại / iPad):
+   - Bạn có thể tải thư mục đã giải nén (gồm file index.html) lên GitHub Pages, Netlify hoặc Vercel để có đường link riêng cho bé mở học mỗi ngày.
+
+3. Nội dung trong ứng dụng:
+   - Tab 1: Hình Học Siêu Đỉnh (Bài 9h đếm hình ghép Lego, Bài 9i đếm đoạn thẳng, Bài 10 kẻ thêm 1 đoạn thẳng).
+   - Tab 2: Toán Số & Đồng Hồ (Đặt tính rồi tính Bài 5, Đồng hồ 24h Bài 7, Giải toán có lời văn nói bằng giọng nói).
+   - Tab 3: Toán Nâng Cao (Mật mã hình học, Đong nước 3l, Quy tắc thay đổi Tổng & Hiệu).
+   - Tab 4: Tiếng Việt & Chính Tả (Luyện viết câu giọng nói, Chính tả d/r/gi, l/n, ch/tr, s/x, Kho từ 8 chủ đề).
+   - Tab 5: Phòng Thu Tập Làm Văn (11 đề, 2 chế độ nói từng câu theo dàn ý & nói tự do, lưu vở tự động).
+   - Tab 6: 5 Đề Luyện Hàng Ngày (Chấm điểm tự động thang 10, lưu điểm cao nhất, thử thách Bonus nói câu).

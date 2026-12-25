@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lớp Học Siêu Đỉnh Lớp 2 – Ôn Thi Cuối HK1 (Toán & Tiếng Việt)</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #14b8a6;
+    --primary-bg: #f0fdfa;
+    --accent: #f59e0b;
+    --accent-dark: #d97706;
+    --pink: #ec4899;
+    --blue: #2563eb;
+    --purple: #7c3aed;
+    --danger: #ef4444;
+    --success: #10b981;
+    --text: #1e293b;
+    --muted: #64748b;
+    --card: #ffffff;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Roboto", "Arial", sans-serif;
+    background: linear-gradient(135deg, #ecfeff 0%, #f0fdfa 45%, #fef3c7 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+    color: white;
+    padding: 18px 16px 14px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(15, 118, 110, 0.25);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    letter-spacing: 0.2px;
+  }
+  header p {
+    margin: 6px 0 0;
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+  .voice-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    background: rgba(255,255,255,0.18);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 18px auto 0;
+    padding: 0 14px;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    border: 2px solid #99f6e4;
+    background: white;
+    color: var(--primary);
+    padding: 10px 15px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .tab-btn:hover { transform: translateY(-2px); background: var(--primary-bg); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(15,118,110,0.3);
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .card h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h3 {
+    color: #0f172a;
+    font-size: 1.05rem;
+    margin: 14px 0 8px;
+  }
+  .tip-box {
+    background: #fefce8;
+    border-left: 5px solid var(--accent);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    margin: 10px 0 14px;
+  }
+  .trap-box {
+    background: #fef2f2;
+    border-left: 5px solid var(--danger);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    margin: 10px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-blue { background: var(--blue); color: white; }
+  .btn-amber { background: var(--accent); color: #1e293b; }
+  .btn-pink { background: var(--pink); color: white; }
+  .btn-purple { background: var(--purple); color: white; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-outline { background: white; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 9px; }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+  /* SVG Box */
+  .svg-stage {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .shape-chip {
+    display: inline-block;
+    padding: 6px 11px;
+    margin: 4px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .shape-chip:hover, .shape-chip.active { background: var(--primary); color: white; }
+  .shape-chip.trap { background: #fee2e2; color: #b91c1c; }
+
+  /* Voice Controls */
+  .voice-panel {
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 16px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .mic-btn {
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(239,68,68,0.3);
+  }
+  .mic-btn.listening {
+    animation: pulse 1.1s infinite;
+    background: linear-gradient(135deg, #dc2626, #be123c);
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+  }
+  textarea, input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  textarea:focus, input:focus, select:focus { border-color: var(--primary); }
+  .interim-bubble {
+    margin-top: 8px;
+    background: #fef9c3;
+    border: 1px dashed #eab308;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    color: #854d0e;
+    display: none;
+  }
+  .pill {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 3px;
+    background: #e0f2fe;
+    color: #0369a1;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #bae6fd;
+  }
+  .pill:hover { background: #0284c7; color: white; }
+
+  /* Clock */
+  .clock-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; justify-content: center; }
+
+  /* Vertical Math */
+  .calc-box {
+    display: inline-block;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 14px 24px;
+    font-family: "Courier New", monospace;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: right;
+    min-width: 170px;
+  }
+  .calc-line { border-bottom: 3px solid #1e293b; margin: 6px 0; }
+
+  /* Quiz */
+  .quiz-q {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 6px 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .quiz-opt:hover { border-color: var(--primary-light); background: var(--primary-bg); }
+  .quiz-opt.selected { border-color: var(--blue); background: #eff6ff; color: #1d4ed8; }
+  .quiz-opt.correct { border-color: var(--success); background: #d1fae5; color: #065f46; }
+  .quiz-opt.wrong { border-color: var(--danger); background: #fee2e2; color: #991b1b; }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: #ccfbf1;
+    color: #0f766e;
+  }
+  .stars { color: #f59e0b; font-size: 1.25rem; letter-spacing: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.92rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+  th { background: #ccfbf1; color: #0f766e; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎓 Lớp Học Siêu Đỉnh Lớp 2 – Ôn Thi Cuối HK1</h1>
+  <p>Toán & Tiếng Việt • Hiệu ứng tô sáng từng cạnh • Hỗ trợ <strong>Viết bằng Giọng Nói</strong> cho bé</p>
+  <div class="voice-banner" id="speechStatusBanner">🎙️ Đang kiểm tra Micro tiếng Việt...</div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('tab-geo', this)">📐 Hình Học Siêu Đỉnh</button>
+    <button class="tab-btn" onclick="switchTab('tab-math', this)">🔢 Toán Số & Đồng Hồ</button>
+    <button class="tab-btn" onclick="switchTab('tab-adv', this)">🚀 Toán Nâng Cao</button>
+    <button class="tab-btn" onclick="switchTab('tab-tv', this)">📖 Tiếng Việt & Chính Tả</button>
+    <button class="tab-btn" onclick="switchTab('tab-write', this)">✍️ Phòng Thu Tập Làm Văn</button>
+    <button class="tab-btn" onclick="switchTab('tab-exam', this)">🏆 5 Đề Luyện Hàng Ngày</button>
+  </div>
+
+  <!-- TAB 1: HÌNH HỌC -->
+  <section id="tab-geo" class="tab-panel active">
+    <div class="card">
+      <h2>🧩 1. Đếm hình không sót – Bài 9h (Tô sáng từng cạnh)</h2>
+      <div class="tip-box">
+        <strong>Bí kíp Lego:</strong> Đánh số từng mảnh nhỏ <strong>(1) (2) (3) (4)</strong>. 
+        Nhớ: <strong>Hình chữ nhật cũng là hình tứ giác</strong> vì có đủ 4 cạnh thẳng!
+      </div>
+      <div class="grid-2">
+        <div class="svg-stage">
+          <svg id="svg9h" viewBox="0 0 380 200" width="100%" style="max-width:400px;">
+            <!-- Base subtle polygons -->
+            <polygon id="p1" points="30,160 95,40 95,160" fill="#e0f2fe" stroke="#94a3b8" stroke-width="2"/>
+            <rect id="p2" x="95" y="40" width="190" height="60" fill="#fef3c7" stroke="#94a3b8" stroke-width="2"/>
+            <rect id="p3" x="95" y="100" width="190" height="60" fill="#dcfce7" stroke="#94a3b8" stroke-width="2"/>
+            <polygon id="p4" points="285,40 350,160 285,160" fill="#fce7f3" stroke="#94a3b8" stroke-width="2"/>
+            <!-- Highlight layer -->
+            <g id="geo9hHighlight"></g>
+            <!-- Piece labels -->
+            <text x="70" y="128" font-size="16" font-weight="800" fill="#0369a1">(1)</text>
+            <text x="180" y="76" font-size="16" font-weight="800" fill="#b45309">(2)</text>
+            <text x="180" y="136" font-size="16" font-weight="800" fill="#15803d">(3)</text>
+            <text x="294" y="128" font-size="16" font-weight="800" fill="#be185d">(4)</text>
+          </svg>
+          <div id="geo9hLabel" style="margin-top:8px;font-weight:700;color:#0f766e;min-height:24px;">Bấm một hình bên phải để xem tô sáng từng cạnh nhé!</div>
+        </div>
+        <div>
+          <h3>🔍 Bấm xem từng hình đã đánh số:</h3>
+          <div><strong>Tam giác (2 hình):</strong></div>
+          <div id="chipsTri">
+            <span class="shape-chip" onclick="show9h('tri1', this)">#1 Mảnh (1)</span>
+            <span class="shape-chip" onclick="show9h('tri2', this)">#2 Mảnh (4)</span>
+          </div>
+          <div style="margin-top:8px;"><strong>Chữ nhật (3 hình):</strong></div>
+          <div>
+            <span class="shape-chip" onclick="show9h('rect1', this)">#1 Mảnh (2)</span>
+            <span class="shape-chip" onclick="show9h('rect2', this)">#2 Mảnh (3)</span>
+            <span class="shape-chip" onclick="show9h('rect3', this)">#3 Ghép (2+3)</span>
+          </div>
+          <div style="margin-top:8px;"><strong>Tứ giác (6 hình):</strong></div>
+          <div>
+            <span class="shape-chip" onclick="show9h('rect1', this)">#1 (2)</span>
+            <span class="shape-chip" onclick="show9h('rect2', this)">#2 (3)</span>
+            <span class="shape-chip" onclick="show9h('rect3', this)">#3 (2+3)</span>
+            <span class="shape-chip" onclick="show9h('quad4', this)">#4 (1+2+3)</span>
+            <span class="shape-chip" onclick="show9h('quad5', this)">#5 (2+3+4)</span>
+            <span class="shape-chip" onclick="show9h('quad6', this)">#6 Cả hình (1+2+3+4)</span>
+          </div>
+          <div style="margin-top:10px;">
+            <span class="shape-chip trap" onclick="show9h('trap12', this)">⚠️ Bẫy ghép (1+2)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🌈 2. Đếm đoạn thẳng – Bài 9i (Quy tắc bắt tay nhìn sang phải)</h2>
+      <div class="tip-box">
+        <strong>Mẹo siêu nhanh:</strong> Có 4 điểm thẳng hàng thì cộng lùi <strong>3 + 2 + 1 = 6</strong> đoạn thẳng. Có 5 điểm thì <strong>4 + 3 + 2 + 1 = 10</strong> đoạn!
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="drawSegments(3)">3 điểm (M, N, P)</button>
+        <button class="btn btn-blue" onclick="drawSegments(4)">4 điểm (M, N, P, Q)</button>
+        <button class="btn btn-purple" onclick="drawSegments(5)">5 điểm (M, N, P, Q, R)</button>
+      </div>
+      <div class="svg-stage">
+        <svg id="svgSeg" viewBox="0 0 500 180" width="100%" style="max-width:540px;"></svg>
+        <div id="segResult" style="font-weight:800;color:#0f766e;margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✏️ 3. Kẻ thêm 1 đoạn thẳng – Bài 10 (Xem mẫu)</h2>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="drawBai10('a')">10a: 1 tứ giác & 2 tam giác</button>
+        <button class="btn btn-blue" onclick="drawBai10('b')">10b: 1 tam giác & 2 tứ giác</button>
+        <button class="btn btn-amber" onclick="drawBai10('c')">10c: 1 HCN, 1 TG & 2 tứ giác</button>
+        <button class="btn btn-purple" onclick="drawBai10('d')">10d: 3 hình tứ giác</button>
+      </div>
+      <div class="svg-stage">
+        <svg id="svg10" viewBox="0 0 380 170" width="100%" style="max-width:400px;"></svg>
+        <div id="bai10Desc" style="margin-top:8px;font-weight:700;color:#1e293b;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TOÁN SỐ & ĐỒNG HỒ -->
+  <section id="tab-math" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>➕➖ 1. Đặt tính rồi tính (Bài 5)</h2>
+        <div class="btn-row">
+          <select id="calcSelect" style="max-width:220px;" onchange="renderCalc()">
+            <option value="47+38">47 + 38 (cộng có nhớ)</option>
+            <option value="75+19">75 + 19 (cộng có nhớ)</option>
+            <option value="36+9">36 + 9 (cộng có nhớ)</option>
+            <option value="83-35">83 - 35 (trừ có nhớ)</option>
+            <option value="41-24">41 - 24 (trừ có nhớ)</option>
+            <option value="72-68">72 - 68 (trừ có nhớ)</option>
+            <option value="100-23">100 - 23 (trừ từ 100)</option>
+          </select>
+          <button class="btn btn-primary" onclick="nextCalcStep()">Bước tiếp theo</button>
+          <button class="btn btn-outline" onclick="renderCalc()">Làm lại</button>
+        </div>
+        <div style="text-align:center;margin:12px 0;">
+          <div class="calc-box" id="calcDisplay"></div>
+          <div id="calcHint" class="tip-box" style="text-align:left;margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🕐 2. Đồng hồ 24 giờ (Bài 7)</h2>
+        <div class="clock-wrap">
+          <svg id="svgClock" viewBox="0 0 180 180" width="165" height="165">
+            <circle cx="90" cy="90" r="80" fill="#fff" stroke="#0f766e" stroke-width="6"/>
+            <text x="83" y="28" font-weight="800">12</text>
+            <text x="150" y="96" font-weight="800">3</text>
+            <text x="85" y="162" font-weight="800">6</text>
+            <text x="20" y="96" font-weight="800">9</text>
+            <line id="clockHour" x1="90" y1="90" x2="90" y2="48" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+            <line id="clockMin" x1="90" y1="90" x2="90" y2="30" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="90" cy="90" r="5" fill="#1e293b"/>
+          </svg>
+          <div style="min-width:190px;">
+            <label style="font-weight:700;">Chọn giờ để xem kim:</label>
+            <select id="clockSelect" onchange="updateClock()" style="margin:8px 0;">
+              <option value="6">6 giờ sáng (6 giờ)</option>
+              <option value="13">1 giờ chiều (13 giờ)</option>
+              <option value="16">4 giờ chiều (16 giờ)</option>
+              <option value="17">5 giờ chiều (17 giờ)</option>
+              <option value="19">7 giờ tối (19 giờ)</option>
+              <option value="20">8 giờ tối (20 giờ)</option>
+              <option value="23">11 giờ đêm (23 giờ)</option>
+            </select>
+            <div id="clockInfo" class="tip-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🗣️ 3. Giải toán có lời văn (Nói lời giải bằng giọng nói)</h2>
+      <div class="tip-box">Chọn một bài toán trong đề cương, bé bấm <strong>🎙️ Nói lời giải</strong> để máy ghi lại câu trả lời mà không cần gõ phím!</div>
+      <div class="btn-row">
+        <select id="wordProbSelect" style="max-width:520px;" onchange="loadWordProb()">
+          <option value="0">Bài 1: Một dàn đu quay có 30 ghế ngồi. Dàn khác có 45 ghế. Cả hai có bao nhiêu ghế?</option>
+          <option value="1">Bài 2: Huy có 34 viên bi. Bình có nhiều hơn Huy 9 viên bi. Bình có bao nhiêu viên bi?</option>
+          <option value="2">Bài 5: Bố mua 28l xăng, đã dùng hết 19l xăng. Hỏi còn lại bao nhiêu lít xăng?</option>
+          <option value="3">Bài 7: Mai có 23 que tính, cho Ngọc một số thì còn 18 que. Mai đã cho Ngọc bao nhiêu que?</option>
+        </select>
+      </div>
+      <div id="wordProbText" style="font-weight:700;font-size:1.05rem;margin:8px 0;"></div>
+      <div class="voice-panel">
+        <div class="btn-row">
+          <button class="mic-btn" onclick="startSpeech('wordProbAnswer', 'wordProbInterim', this)">🎙️ Nói lời giải</button>
+          <button class="btn btn-blue" onclick="speakText(document.getElementById('wordProbAnswer').value)">🔊 Đọc lại</button>
+          <button class="btn btn-amber" onclick="showWordProbAnswer()">💡 Xem đáp án mẫu</button>
+        </div>
+        <textarea id="wordProbAnswer" rows="3" placeholder="Bé nói: Số ghế cả hai dàn đu quay là: 30 cộng 45 bằng 75 ghế..."></textarea>
+        <div id="wordProbInterim" class="interim-bubble"></div>
+        <div id="wordProbSample" class="tip-box" style="display:none;margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TOÁN NÂNG CAO -->
+  <section id="tab-adv" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🔮 1. Giải mật mã hình học (Bài 3 NC)</h2>
+        <div class="svg-stage" style="font-size:1.4rem;font-weight:800;line-height:2.1;">
+          <div>○ + ○ = 12</div>
+          <div>○ + □ = 13</div>
+          <div>□ + △ = 15</div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <button class="btn btn-primary" onclick="revealCipher()">Xem từng bước giải</button>
+        </div>
+        <div id="cipherAns" class="tip-box" style="display:none;">
+          • Từ dòng 1: <strong>○ + ○ = 12</strong> → <strong>○ = 6</strong><br>
+          • Từ dòng 2: <strong>6 + □ = 13</strong> → <strong>□ = 7</strong><br>
+          • Từ dòng 3: <strong>7 + △ = 15</strong> → <strong>△ = 8</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🪣 2. Đong 3 lít nước bằng can 5l và can 2l</h2>
+        <div class="tip-box">
+          <strong>Mẹo:</strong> Dùng hiệu <strong>5l − 2l = 3l</strong>!
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="waterStep(1)">Bước 1: Đổ đầy can 5l</button>
+          <button class="btn btn-blue" onclick="waterStep(2)">Bước 2: Rót sang đầy can 2l</button>
+          <button class="btn btn-outline" onclick="waterStep(0)">Đặt lại</button>
+        </div>
+        <div id="waterStatus" style="font-weight:700;padding:12px;background:#e0f2fe;border-radius:12px;">
+          Can 5l đang có: <strong>0l</strong> • Can 2l đang có: <strong>0l</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎯 3. Quy tắc thay đổi Tổng & Hiệu (Bài 5 NC)</h2>
+      <table>
+        <tr><th>Phép tính</th><th>Thay đổi</th><th>Kết quả mới</th></tr>
+        <tr><td>Phép cộng</td><td>Tăng số hạng lên 7</td><td><strong>Tổng tăng 7</strong></td></tr>
+        <tr><td>Phép cộng</td><td>Giảm số hạng đi 19</td><td><strong>Tổng giảm 19</strong></td></tr>
+        <tr><td>Phép trừ</td><td>Tăng số bị trừ lên 7</td><td><strong>Hiệu tăng 7</strong> (cùng chiều)</td></tr>
+        <tr><td>Phép trừ</td><td>Tăng số trừ lên 7</td><td><strong>Hiệu giảm 7</strong> (ngược chiều)</td></tr>
+        <tr><td>Phép trừ</td><td>Giảm số trừ đi 7</td><td><strong>Hiệu tăng 7</strong> (ngược chiều)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: TIẾNG VIỆT & CHÍNH TẢ -->
+  <section id="tab-tv" class="tab-panel">
+    <div class="card">
+      <h2>🎙️ 1. Luyện viết câu bằng giọng nói (Bài 15, 16, 17)</h2>
+      <div class="btn-row">
+        <select id="tvSentenceSelect" style="max-width:460px;" onchange="updateTvPrompt()">
+          <option value="gt">Câu giới thiệu (là gì?): Con mèo là ...</option>
+          <option value="dd">Câu nêu đặc điểm (như thế nào?): Bông hoa hồng nhà em ...</option>
+          <option value="hd">Câu nêu hoạt động (làm gì?): Bố em đang ...</option>
+        </select>
+      </div>
+      <div class="voice-panel">
+        <div class="btn-row">
+          <button class="mic-btn" onclick="startSpeech('tvSentenceInput', 'tvSentenceInterim', this)">🎙️ Nói câu của bé</button>
+          <button class="btn btn-sm btn-outline" onclick="addPunct('tvSentenceInput', '.')">+ dấu .</button>
+          <button class="btn btn-sm btn-outline" onclick="addPunct('tvSentenceInput', ',')">+ dấu ,</button>
+          <button class="btn btn-sm btn-outline" onclick="addPunct('tvSentenceInput', '?')">+ dấu ?</button>
+          <button class="btn btn-blue" onclick="speakText(document.getElementById('tvSentenceInput').value)">🔊 Đọc lại</button>
+        </div>
+        <textarea id="tvSentenceInput" rows="2" placeholder="Bấm Micro và nói câu hoàn chỉnh nhé..."></textarea>
+        <div id="tvSentenceInterim" class="interim-bubble"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔤 2. Chính tả nhanh (Phần II đề cương)</h2>
+      <div class="grid-2" id="spellingList"></div>
+    </div>
+
+    <div class="card">
+      <h2>🎒 3. Kho từ 8 chủ đề (Nói thêm từ vựng)</h2>
+      <div class="btn-row">
+        <select id="topicSelect" style="max-width:260px;" onchange="renderTopicWords()">
+          <option value="do_dung_hoc_tap">Đồ dùng học tập</option>
+          <option value="vat_nuoi">Vật nuôi</option>
+          <option value="ho_hang">Họ hàng</option>
+          <option value="mon_hoc">Các môn học</option>
+        </select>
+        <button class="mic-btn" style="padding:8px 14px;font-size:0.86rem;" onclick="startSpeechTopic()">🎙️ Nói thêm từ</button>
+      </div>
+      <div id="topicWords" style="margin-top:8px;"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: PHÒNG THU TẬP LÀM VĂN -->
+  <section id="tab-write" class="tab-panel">
+    <div class="card">
+      <h2>🎙️ Phòng Thu Tập Làm Văn Giọng Nói (11 đề trong đề cương)</h2>
+      <div class="tip-box">
+        Bé chưa quen gõ bàn phím thì cứ bấm <strong>🎙️ Nói bằng Micro</strong>! Có thể đọc luôn khẩu lệnh: <em>"dấu chấm", "dấu phẩy", "chấm hỏi", "chấm than"</em>.
+      </div>
+      <label style="font-weight:700;">Chọn đề văn (1–11):</label>
+      <select id="essaySelect" onchange="loadEssay()" style="margin:6px 0 12px;"></select>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="setEssayMode('step')">🪜 Chế độ 1: Nói từng câu theo dàn ý</button>
+        <button class="btn btn-purple" onclick="setEssayMode('free')">🎙️ Chế độ 2: Nói tự do cả đoạn</button>
+        <button class="btn btn-amber" onclick="speakSampleEssay()">🔊 Nghe bài mẫu</button>
+      </div>
+
+      <div id="essayGuide" class="tip-box"></div>
+
+      <div id="essayStepBox" style="display:block;">
+        <div id="stepPrompts"></div>
+        <button class="btn btn-blue" onclick="mergeStepsToEssay()">✨ Ghép các câu thành đoạn văn hoàn chỉnh</button>
+      </div>
+
+      <div class="voice-panel">
+        <div class="btn-row">
+          <button class="mic-btn" onclick="startSpeech('essayText', 'essayInterim', this)">🎙️ Bấm để NÓI cả đoạn</button>
+          <button class="btn btn-sm btn-outline" onclick="addPunct('essayText', '.')">+ .</button>
+          <button class="btn btn-sm btn-outline" onclick="addPunct('essayText', ',')">+ ,</button>
+          <button class="btn btn-sm btn-outline" onclick="addPunct('essayText', '!')">+ !</button>
+          <button class="btn btn-blue" onclick="speakText(document.getElementById('essayText').value)">🔊 Đọc lại bài bé</button>
+          <button class="btn btn-primary" onclick="gradeEssay()">⭐ Chấm bài & Lưu vở</button>
+        </div>
+        <textarea id="essayText" rows="5" placeholder="Đoạn văn của bé sẽ hiện ra ở đây..."></textarea>
+        <div id="essayInterim" class="interim-bubble"></div>
+        <div id="essayFeedback" style="margin-top:10px;font-weight:700;"></div>
+      </div>
+
+      <h3>📒 Vở Tập Làm Văn đã lưu của bé:</h3>
+      <div id="savedEssays"></div>
+    </div>
+  </section>
+
+  <!-- TAB 6: 5 ĐỀ LUYỆN HÀNG NGÀY -->
+  <section id="tab-exam" class="tab-panel">
+    <div class="card">
+      <h2>🏆 5 Đề Luyện Hàng Ngày (Chấm điểm tự động + Thử thách nói)</h2>
+      <div class="btn-row" id="examSelector"></div>
+      <div id="examHighScores" style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;"></div>
+      <div id="examContainer"></div>
+      <div class="voice-panel" style="margin-top:14px;">
+        <strong>🌟 Thử thách Bonus (+1 ⭐):</strong> Bé bấm Micro nói 1 câu giới thiệu về bản thân hoặc một việc tốt hôm nay!
+        <div class="btn-row">
+          <button class="mic-btn" style="padding:7px 14px;font-size:0.86rem;" onclick="startSpeech('bonusSpeech', 'bonusInterim', this)">🎙️ Nói câu Bonus</button>
+        </div>
+        <input type="text" id="bonusSpeech" placeholder="Câu Bonus của bé..." />
+        <div id="bonusInterim" class="interim-bubble"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" style="font-size:1rem;padding:11px 22px;" onclick="submitExam()">✅ Nộp bài & Chấm điểm</button>
+      </div>
+      <div id="examResult"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ========== AUDIO CHIME ==========
+function playNote(freq = 523.25) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = freq;
+    osc.connect(gain); gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    osc.start(); osc.stop(ctx.currentTime + 0.16);
+  } catch (e) {}
+}
+
+// ========== TAB SWITCH ==========
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ========== SPEECH TO TEXT (vi-VN) ==========
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+const banner = document.getElementById('speechStatusBanner');
+if (SpeechRec) {
+  banner.textContent = '✅ Trình duyệt sẵn sàng Viết bằng Giọng Nói (Tiếng Việt)';
+} else {
+  banner.textContent = '⚠️ Trình duyệt này chưa hỗ trợ Micro — bé vẫn dùng được bàn phím hoặc nút ghép từ (nên mở bằng Chrome/Edge)';
+}
+
+function processVoiceCommands(text) {
+  return text
+    .replace(/\s*dấu chấm hỏi\s*/gi, '? ')
+    .replace(/\s*chấm hỏi\s*/gi, '? ')
+    .replace(/\s*dấu chấm than\s*/gi, '! ')
+    .replace(/\s*chấm than\s*/gi, '! ')
+    .replace(/\s*dấu chấm\s*/gi, '. ')
+    .replace(/\s*dấu phẩy\s*/gi, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function capitalizeSentences(str) {
+  if (!str) return '';
+  return str.replace(/(^\s*|[.!?]\s+)([a-zàáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ])/g,
+    (m, p1, p2) => p1 + p2.toUpperCase());
+}
+
+function startSpeech(targetId, interimId, btnEl) {
+  if (!SpeechRec) {
+    alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy mở file bằng Google Chrome hoặc Microsoft Edge nhé!');
+    return;
+  }
+  if (recognition) { try { recognition.stop(); } catch(e){} }
+  recognition = new SpeechRec();
+  recognition.lang = 'vi-VN';
+  recognition.interimResults = true;
+  recognition.continuous = false;
+
+  const interimEl = document.getElementById(interimId);
+  btnEl.classList.add('listening');
+  interimEl.style.display = 'block';
+  interimEl.textContent = '👂 Đang lắng nghe bé nói...';
+
+  recognition.onresult = (event) => {
+    let interim = '', finalT = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (event.results[i].isFinal) finalT += event.results[i][0].transcript;
+      else interim += event.results[i][0].transcript;
+    }
+    if (interim) interimEl.textContent = '🗣️ ' + interim;
+    if (finalT) {
+      const target = document.getElementById(targetId);
+      const cleaned = processVoiceCommands(finalT);
+      target.value = capitalizeSentences((target.value ? target.value + ' ' : '') + cleaned);
+      interimEl.style.display = 'none';
+    }
+  };
+  recognition.onerror = () => {
+    interimEl.textContent = '⚠️ Không nghe rõ, bé bấm Micro thử lại nhé!';
+    btnEl.classList.remove('listening');
+  };
+  recognition.onend = () => {
+    btnEl.classList.remove('listening');
+  };
+  recognition.start();
+}
+
+function addPunct(id, p) {
+  const el = document.getElementById(id);
+  el.value = el.value.trimEnd() + p + ' ';
+  el.focus();
+}
+
+function speakText(text) {
+  if (!text || !text.trim()) return;
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'vi-VN';
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+// ========== TAB 1: HÌNH HỌC ==========
+const shapes9h = {
+  tri1: { pts: '30,160 95,40 95,160', color: '#0284c7', label: 'Hình tam giác #1: Mảnh (1) – đủ 3 cạnh!' },
+  tri2: { pts: '285,40 350,160 285,160', color: '#db2777', label: 'Hình tam giác #2: Mảnh (4) – đủ 3 cạnh!' },
+  rect1: { pts: '95,40 285,40 285,100 95,100', color: '#d97706', label: 'Hình chữ nhật #1 (cũng là tứ giác): Mảnh (2) – 4 cạnh & 4 góc vuông!' },
+  rect2: { pts: '95,100 285,100 285,160 95,160', color: '#16a34a', label: 'Hình chữ nhật #2 (cũng là tứ giác): Mảnh (3) – 4 cạnh & 4 góc vuông!' },
+  rect3: { pts: '95,40 285,40 285,160 95,160', color: '#7c3aed', label: 'Hình chữ nhật #3 (cũng là tứ giác): Ghép (2+3)!' },
+  quad4: { pts: '30,160 95,40 285,40 285,160', color: '#0f766e', label: 'Hình tứ giác #4: Ghép (1+2+3) – 4 cạnh thẳng khép kín!' },
+  quad5: { pts: '95,40 285,40 350,160 95,160', color: '#0d9488', label: 'Hình tứ giác #5: Ghép (2+3+4) – 4 cạnh thẳng khép kín!' },
+  quad6: { pts: '30,160 95,40 285,40 350,160', color: '#2563eb', label: 'Hình tứ giác #6: Cả hình lớn (1+2+3+4)!' },
+  trap12: { pts: '30,160 95,40 285,40 285,100 95,100 95,160', color: '#dc2626', label: '⚠️ BẪY! Ghép (1+2) có tới 5–6 cạnh bị khuyết góc → KHÔNG phải tứ giác!' }
+};
+
+function show9h(key, chip) {
+  document.querySelectorAll('.shape-chip').forEach(c => c.classList.remove('active'));
+  if (chip) chip.classList.add('active');
+  const s = shapes9h[key];
+  const g = document.getElementById('geo9hHighlight');
+  g.innerHTML = `<polygon points="${s.pts}" fill="${s.color}" fill-opacity="0.28" stroke="${s.color}" stroke-width="5" stroke-linejoin="round"/>`;
+  document.getElementById('geo9hLabel').textContent = s.label;
+  playNote(key === 'trap12' ? 220 : 587.33);
+}
+
+function drawSegments(n) {
+  const names = ['M','N','P','Q','R'].slice(0, n);
+  const svg = document.getElementById('svgSeg');
+  const startX = 60, gap = (380) / (n - 1), y = 135;
+  let html = `<line x1="${startX}" y1="${y}" x2="${startX + gap*(n-1)}" y2="${y}" stroke="#1e293b" stroke-width="4"/>`;
+  const colors = ['#0284c7','#f59e0b','#10b981','#ec4899','#8b5cf6'];
+  let total = 0, list = [];
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const x1 = startX + i*gap, x2 = startX + j*gap;
+      const mid = (x1+x2)/2, h = 24 + (j-i)*22;
+      html += `<path d="M ${x1} ${y} Q ${mid} ${y - h} ${x2} ${y}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="2.5" opacity="0.85"/>`;
+      total++;
+      list.push(names[i]+names[j]);
+    }
+  }
+  names.forEach((nm, i) => {
+    const cx = startX + i*gap;
+    html += `<circle cx="${cx}" cy="${y}" r="6" fill="#0f766e"/><text x="${cx-6}" y="${y+25}" font-weight="800" font-size="16">${nm}</text>`;
+  });
+  svg.innerHTML = html;
+  document.getElementById('segResult').textContent = `Tổng cộng: ${total} đoạn thẳng (${list.join(', ')})`;
+  playNote(659.25);
+}
+drawSegments(4);
+
+function drawBai10(type) {
+  const svg = document.getElementById('svg10');
+  const base = `<polygon points="40,140 110,35 270,35 340,140" fill="#f1f5f9" stroke="#0f172a" stroke-width="3.5"/>`;
+  let extra = '', desc = '';
+  if (type === 'a') {
+    extra = `<line x1="40" y1="140" x2="270" y2="35" stroke="#ef4444" stroke-width="5" stroke-dasharray="8,4"/>`;
+    desc = 'Câu 10a: Nối ĐỈNH với ĐỈNH → tạo 2 tam giác nhỏ + 1 tứ giác lớn ban đầu!';
+  } else if (type === 'b') {
+    extra = `<line x1="270" y1="35" x2="210" y2="140" stroke="#2563eb" stroke-width="5" stroke-dasharray="8,4"/>`;
+    desc = 'Câu 10b: Nối ĐỈNH với CẠNH đối diện → tạo 1 tam giác + 2 tứ giác!';
+  } else if (type === 'c') {
+    extra = `<line x1="270" y1="35" x2="270" y2="140" stroke="#d97706" stroke-width="5" stroke-dasharray="8,4"/>`;
+    desc = 'Câu 10c: Kẻ từ đỉnh THẲNG ĐỨNG xuống cạnh đáy → tạo 1 HCN, 1 TG và 2 tứ giác!';
+    svg.innerHTML = `<polygon points="80,140 80,35 260,35 340,140" fill="#f1f5f9" stroke="#0f172a" stroke-width="3.5"/>` + `<line x1="260" y1="35" x2="260" y2="140" stroke="#d97706" stroke-width="5" stroke-dasharray="8,4"/>`;
+    document.getElementById('bai10Desc').textContent = desc;
+    playNote(523.25); return;
+  } else {
+    extra = `<line x1="190" y1="35" x2="190" y2="140" stroke="#7c3aed" stroke-width="5" stroke-dasharray="8,4"/>`;
+    desc = 'Câu 10d: Nối CẠNH với CẠNH đối diện → tạo 2 tứ giác nhỏ + 1 tứ giác lớn = 3 tứ giác!';
+  }
+  svg.innerHTML = base + extra;
+  document.getElementById('bai10Desc').textContent = desc;
+  playNote(523.25);
+}
+drawBai10('a');
+
+// ========== TAB 2: TOÁN SỐ & ĐỒNG HỒ ==========
+const calcs = {
+  '47+38': { a:47, b:38, op:'+', steps:['Bước 1: 7 + 8 = 15, viết 5 nhớ 1.','Bước 2: 4 + 3 = 7, thêm 1 bằng 8, viết 8. Kết quả: 85.'] },
+  '75+19': { a:75, b:19, op:'+', steps:['Bước 1: 5 + 9 = 14, viết 4 nhớ 1.','Bước 2: 7 + 1 = 8, thêm 1 bằng 9, viết 9. Kết quả: 94.'] },
+  '36+9':  { a:36, b:9,  op:'+', steps:['Bước 1: 6 + 9 = 15, viết 5 nhớ 1.','Bước 2: 3 thêm 1 bằng 4, viết 4. Kết quả: 45.'] },
+  '83-35': { a:83, b:35, op:'-', steps:['Bước 1: 3 không trừ được 5, lấy 13 - 5 = 8, viết 8 nhớ 1.','Bước 2: 3 thêm 1 bằng 4; 8 - 4 = 4, viết 4. Kết quả: 48.'] },
+  '41-24': { a:41, b:24, op:'-', steps:['Bước 1: 1 không trừ được 4, lấy 11 - 4 = 7, viết 7 nhớ 1.','Bước 2: 2 thêm 1 bằng 3; 4 - 3 = 1, viết 1. Kết quả: 17.'] },
+  '72-68': { a:72, b:68, op:'-', steps:['Bước 1: 2 không trừ được 8, lấy 12 - 8 = 4, viết 4 nhớ 1.','Bước 2: 6 thêm 1 bằng 7; 7 - 7 = 0. Kết quả: 4.'] },
+  '100-23':{ a:100,b:23, op:'-', steps:['Bước 1: 10 - 3 = 7, viết 7 nhớ 1.','Bước 2: 2 thêm 1 bằng 3; 10 - 3 = 7, viết 7. Kết quả: 77.'] }
+};
+let calcStep = 0;
+function renderCalc() {
+  calcStep = 0;
+  const k = document.getElementById('calcSelect').value;
+  const c = calcs[k];
+  document.getElementById('calcDisplay').innerHTML = `<div>${c.a}</div><div>${c.op} ${c.b}</div><div class="calc-line"></div><div>??</div>`;
+  document.getElementById('calcHint').textContent = 'Bấm "Bước tiếp theo" để xem cô hướng dẫn từng chữ số nhé!';
+}
+function nextCalcStep() {
+  const k = document.getElementById('calcSelect').value;
+  const c = calcs[k];
+  const res = c.op === '+' ? c.a + c.b : c.a - c.b;
+  if (calcStep === 0) {
+    document.getElementById('calcHint').textContent = c.steps[0];
+    document.getElementById('calcDisplay').innerHTML = `<div>${c.a}</div><div>${c.op} ${c.b}</div><div class="calc-line"></div><div>?${res%10}</div>`;
+    calcStep = 1;
+  } else {
+    document.getElementById('calcHint').textContent = c.steps[1];
+    document.getElementById('calcDisplay').innerHTML = `<div>${c.a}</div><div>${c.op} ${c.b}</div><div class="calc-line"></div><div style="color:#0f766e;">${res}</div>`;
+    playNote(783.99);
+  }
+}
+renderCalc();
+
+function updateClock() {
+  const h = Number(document.getElementById('clockSelect').value);
+  const angle = ((h % 12) / 12) * 360 * Math.PI / 180;
+  const x = 90 + 40 * Math.sin(angle);
+  const y = 90 - 40 * Math.cos(angle);
+  document.getElementById('clockHour').setAttribute('x2', x);
+  document.getElementById('clockHour').setAttribute('y2', y);
+  const h12 = h > 12 ? h - 12 : h;
+  const period = h < 12 ? 'sáng' : (h < 18 ? 'chiều' : (h < 22 ? 'tối' : 'đêm'));
+  document.getElementById('clockInfo').innerHTML = `<strong>${h} giờ</strong> còn gọi là <strong>${h12} giờ ${period}</strong>.<br>Kim ngắn chỉ số <strong>${h12}</strong>, kim dài chỉ số <strong>12</strong>.`;
+}
+updateClock();
+
+const wordProbs = [
+  { t: 'Một dàn đu quay có 30 ghế ngồi. Một dàn đu quay khác có 45 ghế ngồi. Hỏi cả hai dàn đu quay có bao nhiêu ghế ngồi?', a: 'Số ghế ngồi cả hai dàn đu quay có là: 30 + 45 = 75 (ghế). Đáp số: 75 ghế ngồi.' },
+  { t: 'Huy có 34 viên bi. Bình có nhiều hơn Huy 9 viên bi. Hỏi Bình có bao nhiêu viên bi?', a: 'Số viên bi Bình có là: 34 + 9 = 43 (viên bi). Đáp số: 43 viên bi.' },
+  { t: 'Bố mua 28l xăng để dùng cho xe máy. Bố đã dùng hết 19l xăng. Hỏi còn lại bao nhiêu lít xăng?', a: 'Số lít xăng còn lại là: 28 - 19 = 9 (lít). Đáp số: 9 lít xăng.' },
+  { t: 'Mai có 23 que tính, sau khi cho Ngọc một số que tính thì Mai còn 18 que tính. Hỏi Mai đã cho Ngọc bao nhiêu que tính?', a: 'Số que tính Mai đã cho Ngọc là: 23 - 18 = 5 (que tính). Đáp số: 5 que tính.' }
+];
+function loadWordProb() {
+  const idx = Number(document.getElementById('wordProbSelect').value);
+  document.getElementById('wordProbText').textContent = wordProbs[idx].t;
+  document.getElementById('wordProbSample').style.display = 'none';
+}
+function showWordProbAnswer() {
+  const idx = Number(document.getElementById('wordProbSelect').value);
+  const el = document.getElementById('wordProbSample');
+  el.textContent = 'Đáp án mẫu: ' + wordProbs[idx].a;
+  el.style.display = 'block';
+}
+loadWordProb();
+
+// ========== TAB 3: TOÁN NÂNG CAO ==========
+function revealCipher() { document.getElementById('cipherAns').style.display = 'block'; playNote(659.25); }
+function waterStep(s) {
+  const el = document.getElementById('waterStatus');
+  if (s === 0) el.innerHTML = 'Can 5l đang có: <strong>0l</strong> • Can 2l đang có: <strong>0l</strong>';
+  if (s === 1) el.innerHTML = 'Bước 1: Đổ đầy can 5l → Can 5l: <strong>5l</strong> • Can 2l: <strong>0l</strong>';
+  if (s === 2) el.innerHTML = 'Bước 2: Rót từ can 5l sang đầy can 2l → Can 5l còn đúng <strong>3l</strong>! ✅';
+}
+
+// ========== TAB 4: TIẾNG VIỆT ==========
+function updateTvPrompt() {
+  const v = document.getElementById('tvSentenceSelect').value;
+  document.getElementById('tvSentenceInput').value = v === 'gt' ? 'Con mèo là ' : (v === 'dd' ? 'Bông hoa hồng nhà em ' : 'Bố em đang ');
+}
+const spellings = [
+  { group: 'd / r / gi', items: ['rán cá','giao thừa','dễ dãi','giảng bài','tác dụng','rễ cây','dạy học','lạc rang'] },
+  { group: 'l / n', items: ['lọ mắm','nổi dậy','nết na','niềm vui','náo nức','lung linh','lúa nếp','núi lở'] },
+  { group: 'ch / tr', items: ['châu báu','trâu cày','chậu nước','trèo tường','chân thật'] },
+  { group: 's / x', items: ['siêng năng','nước sôi','săn lùng','mắt sáng','xung quanh','xúc xích','tối sầm','nhảy xa'] }
+];
+document.getElementById('spellingList').innerHTML = spellings.map(s =>
+  `<div class="quiz-q"><strong>Nhóm ${s.group}:</strong><br>${s.items.map(w => `<span class="pill" onclick="speakText('${w}')">🔊 ${w}</span>`).join('')}</div>`
+).join('');
+
+const topics = {
+  do_dung_hoc_tap: ['bút chì','thước kẻ','cục tẩy','cặp sách','hộp bút'],
+  vat_nuoi: ['con chó','con mèo','con gà','con vịt','con lợn'],
+  ho_hang: ['ông bà','cô chú','bác dì','anh chị','em'],
+  mon_hoc: ['Toán','Tiếng Việt','Tự nhiên và Xã hội','Mĩ thuật','Âm nhạc']
+};
+function renderTopicWords() {
+  const k = document.getElementById('topicSelect').value;
+  document.getElementById('topicWords').innerHTML = topics[k].map(w => `<span class="pill" onclick="speakText('${w}')">${w}</span>`).join('');
+}
+function startSpeechTopic() {
+  if (!SpeechRec) { alert('Hãy mở bằng Chrome/Edge để dùng Micro nhé!'); return; }
+  const r = new SpeechRec(); r.lang = 'vi-VN';
+  r.onresult = (e) => {
+    const w = e.results[0][0].transcript.trim().replace(/\.$/, '');
+    const k = document.getElementById('topicSelect').value;
+    if (w && !topics[k].includes(w)) topics[k].push(w);
+    renderTopicWords();
+  };
+  r.start();
+}
+renderTopicWords();
+
+// ========== TAB 5: TẬP LÀM VĂN ==========
+const essays = [
+  { title:'Đề 1: Giới thiệu về bản thân mình', guide:['Tên con là gì, học lớp nào?','Con mấy tuổi, tính tình thế nào?','Con thích môn học hoặc trò chơi gì?','Lời hứa của con năm nay?'], sample:'Em tên là Minh An, học sinh lớp 2A2. Năm nay em bảy tuổi. Em rất thích học môn Toán và đá bóng cùng bạn bè. Em hứa sẽ chăm ngoan, học giỏi để bố mẹ vui lòng.' },
+  { title:'Đề 2: Kể một việc em đã làm ở nhà', guide:['Em làm việc đó vào lúc nào?','Em đã làm việc gì (quét nhà, rửa bát...)?','Em làm như thế nào?','Cảm xúc của em và bố mẹ ra sao?'], sample:'Chiều thứ Bảy, em đã giúp mẹ quét nhà. Em cầm chổi quét sạch từng góc phòng rồi hốt rác bỏ vào thùng. Thấy nhà cửa sạch bong, mẹ khen em rất ngoan. Em cảm thấy rất vui và tự hào.' },
+  { title:'Đề 3: Kể về hoạt động thể thao/trò chơi ở trường', guide:['Em tham gia trò chơi gì?','Chơi cùng những ai?','Mọi người chơi vui thế nào?','Cảm xúc của em?'], sample:'Giờ ra chơi, em và các bạn lớp 2A2 chơi nhảy dây. Hai bạn quay dây rất đều tay, còn chúng em lần lượt nhảy vào thật nhịp nhàng. Tiếng cười vang rộn cả sân trường. Em rất thích trò chơi này.' },
+  { title:'Đề 4: Giới thiệu một đồ vật dùng để vẽ', guide:['Đó là đồ vật gì?','Nó có màu sắc, hình dáng thế nào?','Nó giúp em làm gì?','Em giữ gìn nó ra sao?'], sample:'Đây là hộp bút chì màu của em. Hộp có hình chữ nhật màu xanh lá cây với mười hai chiếc bút đủ màu. Nhờ có hộp màu, em vẽ được những bức tranh thật đẹp. Em luôn xếp gọn bút vào hộp sau khi vẽ xong.' },
+  { title:'Đề 5: Tả một đồ dùng học tập của em', guide:['Đó là đồ dùng gì?','Màu sắc, kích thước thế nào?','Nó giúp em học tập ra sao?','Tình cảm của em dành cho nó?'], sample:'Chiếc thước kẻ của em dài hai mươi xăng-ti-mét và có màu vàng tươi. Trên thân thước có chia các vạch số rất rõ ràng. Mỗi giờ Toán, thước giúp em kẻ những đường thẳng thật ngay ngắn. Em rất yêu quý chiếc thước của mình.' },
+  { title:'Đề 6: Kể về một hoạt động tham gia cùng bạn', guide:['Hoạt động gì?','Ở đâu, khi nào?','Em và bạn đã làm gì?','Cảm xúc của em?'], sample:'Cuối tuần trước, em và bạn Lan cùng nhau đọc truyện tranh ở thư viện. Chúng em chia sẻ cho nhau những cuốn sách hay và cùng kể lại câu chuyện thú vị. Nhờ có Lan, buổi chiều của em trở nên thật vui.' },
+  { title:'Đề 7: Kể về một giờ ra chơi ở trường em', guide:['Tiếng trống báo hiệu ra sao?','Các bạn chơi gì trên sân?','Em tham gia trò gì?','Cảm xúc khi vào lớp?'], sample:'Tùng! Tùng! Tùng! Tiếng trống báo giờ ra chơi vang lên. Sân trường bỗng ồn ào, nhộn nhịp hẳn. Em cùng nhóm bạn chơi đá cầu dưới gốc cây bàng. Hết giờ ra chơi, chúng em vui vẻ trở lại lớp học.' },
+  { title:'Đề 8: Giới thiệu một đồ chơi trẻ em yêu thích', guide:['Tên đồ chơi là gì?','Cấu tạo, màu sắc?','Cách chơi như thế nào?','Tại sao trẻ em thích?'], sample:'Món đồ chơi em thích nhất là bộ xếp hình Lego. Bộ đồ chơi có rất nhiều mảnh ghép nhỏ đầy màu sắc. Em có thể lắp thành ngôi nhà, ô tô hay chú rô-bốt thật ngầu. Trò chơi giúp em rèn luyện sự khéo léo và sáng tạo.' },
+  { title:'Đề 9: Tả một đồ chơi của em', guide:['Đồ chơi gì, ai tặng?','Hình dáng, màu sắc?','Em chơi với nó lúc nào?','Em giữ gìn nó ra sao?'], sample:'Nhân dịp sinh nhật, mẹ tặng em một chú gấu bông màu nâu. Bộ lông của chú rất mềm mại, đôi mắt tròn xoe đen láy. Mỗi tối đi ngủ, em đều ôm chú gấu thật chặt. Em luôn giữ gìn chú sạch sẽ.' },
+  { title:'Đề 10: Kể một việc người thân đã làm cho em', guide:['Người thân đó là ai?','Người đó đã làm gì cho em?','Chi tiết việc làm?','Em cảm thấy thế nào?'], sample:'Tối hôm qua, trời trở lạnh nên mẹ đã đắp thêm chăn ấm cho em. Sáng dậy, mẹ còn nấu một bát phở nóng hổi cho em ăn trước khi đi học. Em thấy rất ấm áp và biết ơn mẹ nhiều lắm.' },
+  { title:'Đề 11: Thể hiện tình cảm đối với người thân', guide:['Em muốn nói về ai?','Người đó yêu thương em ra sao?','Em yêu người đó thế nào?','Lời chúc hoặc lời hứa?'], sample:'Trong gia đình, em thương bà nội nhất. Bà luôn kể những câu chuyện cổ tích hay cho em nghe mỗi tối. Em rất biết ơn và yêu quý bà. Em hứa sẽ chăm ngoan, học giỏi để bà luôn vui vẻ, mạnh khỏe.' }
+];
+const essaySel = document.getElementById('essaySelect');
+essays.forEach((e, i) => { const o = document.createElement('option'); o.value = i; o.textContent = e.title; essaySel.appendChild(o); });
+
+function loadEssay() {
+  const e = essays[Number(essaySel.value)];
+  document.getElementById('essayGuide').innerHTML = '<strong>Gợi ý dàn ý:</strong><br>' + e.guide.map((g,i) => `${i+1}. ${g}`).join('<br>');
+  document.getElementById('stepPrompts').innerHTML = e.guide.map((g,i) =>
+    `<div style="margin-bottom:8px;background:#fff;padding:8px;border-radius:10px;border:1px solid #cbd5e1;">
+      <strong>Câu ${i+1}: ${g}</strong>
+      <div style="display:flex;gap:6px;margin-top:4px;">
+        <input type="text" id="stepInput${i}" placeholder="Nói câu ${i+1}..." />
+        <button class="mic-btn" style="padding:6px 12px;font-size:0.8rem;" onclick="startSpeech('stepInput${i}','essayInterim',this)">🎙️</button>
+      </div>
+    </div>`
+  ).join('');
+}
+function setEssayMode(m) {
+  document.getElementById('essayStepBox').style.display = m === 'step' ? 'block' : 'none';
+}
+function mergeStepsToEssay() {
+  const e = essays[Number(essaySel.value)];
+  let lines = [];
+  e.guide.forEach((_, i) => {
+    let v = (document.getElementById('stepInput'+i).value || '').trim();
+    if (v) { if (!/[.!?]$/.test(v)) v += '.'; lines.push(capitalizeSentences(v)); }
+  });
+  document.getElementById('essayText').value = lines.join(' ');
+}
+function speakSampleEssay() { speakText(essays[Number(essaySel.value)].sample); }
+function gradeEssay() {
+  const txt = document.getElementById('essayText').value.trim();
+  const sents = txt.split(/[.!?]+/).filter(s => s.trim().length > 3).length;
+  let stars = Math.min(5, Math.max(1, sents));
+  document.getElementById('essayFeedback').innerHTML = `Bé đã viết được <strong>${sents} câu</strong>! Điểm thưởng: <span class="stars">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</span>`;
+  if (txt) {
+    const saved = JSON.parse(localStorage.getItem('lop2_essays') || '[]');
+    saved.unshift({ title: essays[Number(essaySel.value)].title, text: txt, stars });
+    localStorage.setItem('lop2_essays', JSON.stringify(saved.slice(0, 10)));
+    renderSavedEssays();
+  }
+  playNote(783.99);
+}
+function renderSavedEssays() {
+  const saved = JSON.parse(localStorage.getItem('lop2_essays') || '[]');
+  document.getElementById('savedEssays').innerHTML = saved.length
+    ? saved.map(s => `<div class="quiz-q"><strong>${s.title}</strong> (${'★'.repeat(s.stars)})<br>${s.text}</div>`).join('')
+    : '<p style="color:var(--muted);">Chưa có bài văn nào được lưu. Bé hãy nói và bấm "Chấm bài & Lưu vở" nhé!</p>';
+}
+loadEssay();
+renderSavedEssays();
+
+// ========== TAB 6: 5 ĐỀ LUYỆN HÀNG NGÀY ==========
+const exams = [
+  [
+    { q:'Số gồm 5 chục và 7 đơn vị là:', opts:['75','57','507'], a:1, exp:'5 chục = 50, thêm 7 đơn vị = 57.' },
+    { q:'Kết quả của 47 + 38 là:', opts:['75','85','84'], a:1, exp:'7+8=15 viết 5 nhớ 1; 4+3+1=8 → 85.' },
+    { q:'1 giờ chiều còn gọi là mấy giờ?', opts:['11 giờ','13 giờ','14 giờ'], a:1, exp:'12 + 1 = 13 giờ.' },
+    { q:'Trong các từ sau, từ nào chỉ sự vật?', opts:['tươi non','dòng suối','viết'], a:1, exp:'Dòng suối là từ chỉ sự vật.' },
+    { q:'Câu nào là câu giới thiệu?', opts:['Minh là người con ngoan.','Cô giáo đang giảng bài.','Minh rất chăm chỉ.'], a:0, exp:'Câu giới thiệu có từ "là".' },
+    { q:'Từ nào viết đúng chính tả?', opts:['châu cày','trâu cày','châu cài'], a:1, exp:'Trâu cày dùng tr.' }
+  ],
+  [
+    { q:'Số liền trước của 100 là:', opts:['98','99','101'], a:1, exp:'100 - 1 = 99.' },
+    { q:'Kết quả của 83 - 35 là:', opts:['48','58','47'], a:0, exp:'13-5=8 nhớ 1; 8-4=4 → 48.' },
+    { q:'2 tuần lễ có bao nhiêu ngày?', opts:['10 ngày','12 ngày','14 ngày'], a:2, exp:'1 tuần = 7 ngày, 2 tuần = 7 + 7 = 14 ngày.' },
+    { q:'Trong các từ sau, từ nào chỉ hoạt động?', opts:['xinh xắn','hát','bút'], a:1, exp:'Hát là từ chỉ hoạt động.' },
+    { q:'Câu nào là câu nêu đặc điểm?', opts:['Minh rất chăm chỉ.','Mai Hoa là học sinh ngoan.','Cô đang giảng bài.'], a:0, exp:'"rất chăm chỉ" nêu đặc điểm.' },
+    { q:'Chọn từ đúng chính tả:', opts:['lết na','nết na','lết la'], a:1, exp:'Nết na dùng n.' }
+  ],
+  [
+    { q:'7 giờ tối còn gọi là mấy giờ?', opts:['17 giờ','19 giờ','20 giờ'], a:1, exp:'12 + 7 = 19 giờ.' },
+    { q:'Huy có 34 viên bi, Bình nhiều hơn Huy 9 viên. Bình có:', opts:['25 viên','43 viên','42 viên'], a:1, exp:'34 + 9 = 43 viên.' },
+    { q:'Trên đường thẳng có 4 điểm M, N, P, Q thì có mấy đoạn thẳng?', opts:['3','4','6'], a:2, exp:'3 + 2 + 1 = 6 đoạn thẳng.' },
+    { q:'Bộ phận trả lời câu hỏi "là gì?" trong câu "Thiếu nhi là măng non của đất nước":', opts:['Thiếu nhi','là măng non của đất nước','măng non'], a:1, exp:'Trả lời câu hỏi "là gì?" gồm cả từ "là".' },
+    { q:'Từ nào chỉ trạng thái / đặc điểm?', opts:['hiền lành','múa','bàn học'], a:0, exp:'Hiền lành là đặc điểm.' },
+    { q:'Chọn từ đúng chính tả:', opts:['dễ dãi','rễ rãi','giễ giãi'], a:0, exp:'Dễ dãi dùng d.' }
+  ],
+  [
+    { q:'Kết quả của 100 - 23 là:', opts:['87','77','76'], a:1, exp:'100 - 23 = 77.' },
+    { q:'Hình chữ nhật có phải là hình tứ giác không?', opts:['Có','Không'], a:0, exp:'Hình chữ nhật có 4 cạnh nên cũng là hình tứ giác.' },
+    { q:'Tìm một số biết lấy số đó trừ 5 rồi trừ tiếp 3 thì được 9:', opts:['1','17','16'], a:1, exp:'9 + 3 + 5 = 17.' },
+    { q:'Điền dấu vào cuối câu "Mẹ có mua quà cho con không□":', opts:['Dấu chấm (.)','Dấu chấm hỏi (?)'], a:1, exp:'Đây là câu hỏi nên dùng dấu ?.' },
+    { q:'Câu "Chim sơn ca hót véo von." thuộc mẫu câu nào?', opts:['Câu giới thiệu','Câu nêu hoạt động','Câu nêu đặc điểm'], a:1, exp:'"hót véo von" là hoạt động.' },
+    { q:'Chọn từ đúng chính tả:', opts:['siêng năng','xiêng năng'], a:0, exp:'Siêng năng dùng s.' }
+  ],
+  [
+    { q:'20 giờ còn gọi là mấy giờ tối?', opts:['6 giờ tối','8 giờ tối','9 giờ tối'], a:1, exp:'20 - 12 = 8 giờ tối.' },
+    { q:'Bố mua 28l xăng, dùng hết 19l. Còn lại:', opts:['9l','11l','8l'], a:0, exp:'28 - 19 = 9l.' },
+    { q:'Nếu tăng số bị trừ lên 7 đơn vị thì hiệu sẽ:', opts:['Giảm đi 7','Tăng lên 7','Không đổi'], a:1, exp:'Số bị trừ và hiệu thay đổi cùng chiều.' },
+    { q:'Dòng nào gồm toàn từ chỉ hoạt động?', opts:['Cười, chơi, đọc','Tươi, đẹp, hồng','Thầy, bạn, bác sĩ'], a:0, exp:'Cười, chơi, đọc đều là hoạt động.' },
+    { q:'Chọn từ đúng chính tả:', opts:['nước xôi','nước sôi'], a:1, exp:'Nước sôi dùng s.' },
+    { q:'Kết quả của 24 + 76 là:', opts:['90','100','99'], a:1, exp:'24 + 76 = 100.' }
+  ]
+];
+let currentExamIdx = 0;
+let userAnswers = {};
+
+function renderExamSelector() {
+  document.getElementById('examSelector').innerHTML = exams.map((_, i) =>
+    `<button class="btn ${i===currentExamIdx?'btn-primary':'btn-outline'}" onclick="loadExam(${i})">Đề ${i+1}</button>`
+  ).join('');
+  const hs = JSON.parse(localStorage.getItem('lop2_scores') || '{}');
+  document.getElementById('examHighScores').innerHTML = 'Điểm cao nhất: ' + exams.map((_,i) => `Đề ${i+1}: <strong>${hs[i]!==undefined?hs[i]+'/10':'--'}</strong>`).join(' • ');
+}
+
+function loadExam(idx) {
+  currentExamIdx = idx;
+  userAnswers = {};
+  document.getElementById('examResult').innerHTML = '';
+  renderExamSelector();
+  const qs = exams[idx];
+  document.getElementById('examContainer').innerHTML = qs.map((q, qi) =>
+    `<div class="quiz-q" id="qcard_${qi}">
+      <div><span class="badge">Câu ${qi+1}</span> <strong>${q.q}</strong></div>
+      ${q.opts.map((o, oi) => `<button class="quiz-opt" id="opt_${qi}_${oi}" onclick="pickOpt(${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+      <div id="exp_${qi}" style="display:none;margin-top:6px;font-size:0.86rem;color:#0f766e;"></div>
+    </div>`
+  ).join('');
+}
+
+function pickOpt(qi, oi) {
+  userAnswers[qi] = oi;
+  exams[currentExamIdx][qi].opts.forEach((_, j) => {
+    document.getElementById(`opt_${qi}_${j}`).classList.toggle('selected', j === oi);
+  });
+}
+
+function submitExam() {
+  const qs = exams[currentExamIdx];
+  let correct = 0;
+  qs.forEach((q, qi) => {
+    const picked = userAnswers[qi];
+    if (picked === q.a) correct++;
+    q.opts.forEach((_, oi) => {
+      const btn = document.getElementById(`opt_${qi}_${oi}`);
+      btn.classList.remove('selected');
+      if (oi === q.a) btn.classList.add('correct');
+      else if (oi === picked) btn.classList.add('wrong');
+    });
+    const exp = document.getElementById(`exp_${qi}`);
+    exp.style.display = 'block';
+    exp.textContent = '💡 Giải thích: ' + q.exp;
+  });
+  const score10 = Math.round((correct / qs.length) * 10 * 10) / 10;
+  const hs = JSON.parse(localStorage.getItem('lop2_scores') || '{}');
+  if (hs[currentExamIdx] === undefined || score10 > hs[currentExamIdx]) {
+    hs[currentExamIdx] = score10;
+    localStorage.setItem('lop2_scores', JSON.stringify(hs));
+  }
+  const hasBonus = document.getElementById('bonusSpeech').value.trim().length > 3;
+  document.getElementById('examResult').innerHTML = `<div class="tip-box">🎉 Bé làm đúng <strong>${correct}/${qs.length}</strong> câu → Điểm số: <strong>${score10}/10</strong> ${hasBonus ? '• Cộng thưởng <strong>+1 ⭐</strong> phần Nói câu Bonus!' : ''}</div>`;
+  renderExamSelector();
+  playNote(880);
+}
+
+loadExam(0);
+</script>
+</body>
+</html>
